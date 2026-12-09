@@ -1,0 +1,110 @@
+{
+  "mockIntervalSec": 18,
+  "goalHearts": 100,
+  "maxStructures": 32,
+  "maxEventQueue": 80,
+  "inboundEventQueue": {
+    "capacity": 160,
+    "stepMs": 60,
+    "commentCooldownMs": 1000
+  },
+  "likesPerSecond": 30,
+  "queueStepMs": 180,
+  "bigAnimationSec": 3,
+  "waterBuffSec": 60,
+  "waterLikeMultiplier": 2,
+  "like": {
+    "per": 10,
+    "action": "growPlant",
+    "hearts": 1
+  },
+  "likeBurst": {
+    "threshold": 100,
+    "windowSec": 10,
+    "action": "bloomBurst"
+  },
+  "follow": {
+    "action": "buildTable",
+    "hearts": 25,
+    "oncePerUser": true
+  },
+  "share": {
+    "action": "bringFriends",
+    "hearts": 10
+  },
+  "rushHour": {
+    "likeThreshold": 250,
+    "durationSec": 45
+  },
+  "progression": {
+    "levelThresholds": [0, 100, 300, 650, 1200, 2000],
+    "stalls": [
+      { "id": "satay", "unlockLevel": 2 },
+      { "id": "iceKacang", "unlockLevel": 3 },
+      { "id": "durianCart", "unlockLevel": 4 }
+    ],
+    "decorations": ["lantern", "fairyLights", "extraFan", "kitten", "specialPlate"],
+    "bigGiftEvents": [
+      { "id": "lionDance", "weight": 3 },
+      { "id": "vipCritic", "weight": 2 },
+      { "id": "fireworks", "weight": 2 },
+      { "id": "powerOutage", "weight": 1 },
+      { "id": "motorcycleConvoy", "weight": 1 }
+    ]
+  },
+  "chatHearts": 2,
+  "dishKeywords": {
+    "nasiLemak": ["nasi lemak", "nasilemak"],
+    "chickenRice": ["chicken rice", "hainanese chicken rice"],
+    "rotiCanai": ["roti canai", "roti"],
+    "tehTarik": ["teh tarik", "tehtarik"],
+    "satay": ["satay", "sate"],
+    "charKwayTeow": ["char kway teow", "char kuey teow", "ckt"]
+  },
+  "ranks": [
+    { "name": "Seedling", "hearts": 0 },
+    { "name": "Gardener", "hearts": 100 },
+    { "name": "Builder", "hearts": 500 },
+    { "name": "Mayor", "hearts": 2500 },
+    { "name": "Legend", "hearts": 10000 }
+  ],
+  "chat": {
+    "!hello": { "action": "wave", "cooldownSec": 10 },
+    "!water": { "action": "water", "cooldownSec": 30 },
+    "!plant": { "action": "plantFlower", "cooldownSec": 60 },
+    "!stats": { "action": "showStats", "cooldownSec": 30 }
+  },
+  "giftTiers": [
+    { "minDiamonds": 1, "action": "decoration", "hearts": 20 },
+    { "minDiamonds": 10, "action": "unlockStall", "hearts": 100 },
+    { "minDiamonds": 100, "action": "bigEvent", "hearts": 500 }
+  ],
+  "blockedNames": [],
+  "layout": {
+    "centerX": 0,
+    "centerZ": 0,
+    "plotRadius": 5.2
+  },
+  "terrain": {
+    "tilesPerSide": 200,
+    "tileSize": 1,
+    "islandRadius": 96,
+    "seaLevel": -0.8,
+    "districtRadius": 23,
+    "districtRiseSec": 5,
+    "dayNightCycleSec": 600,
+    "autoTourDwellSec": 75,
+    "propCullDistance": 135,
+    "terrainRoughness": 0.18
+  },
+  "districts": [
+    { "id": "camp-beach", "name": "Camp Beach", "centerX": 0, "centerZ": 56, "theme": "beach", "unlockHearts": 0, "elevation": 0.8 },
+    { "id": "meadow", "name": "Meadow", "centerX": 40, "centerZ": 40, "theme": "meadow", "unlockHearts": 250, "elevation": 1.1 },
+    { "id": "forest", "name": "Forest", "centerX": 56, "centerZ": 0, "theme": "forest", "unlockHearts": 600, "elevation": 1.4 },
+    { "id": "village-center", "name": "Village Center", "centerX": 40, "centerZ": -40, "theme": "village", "unlockHearts": 1000, "elevation": 1.1 },
+    { "id": "farm-valley", "name": "Farm Valley", "centerX": 0, "centerZ": -56, "theme": "farm", "unlockHearts": 1500, "elevation": 0.9 },
+    { "id": "lake-pier", "name": "Lake and Pier", "centerX": -40, "centerZ": -40, "theme": "lake", "unlockHearts": 2200, "elevation": 0.7 },
+    { "id": "mountain-hill", "name": "Mountain Hill", "centerX": -56, "centerZ": 0, "theme": "mountain", "unlockHearts": 3200, "elevation": 5 },
+    { "id": "sky-isle", "name": "Sky Isle", "centerX": -40, "centerZ": 40, "theme": "sky", "unlockHearts": 5000, "elevation": 9 }
+  ]
+}

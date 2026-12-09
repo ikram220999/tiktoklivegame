@@ -1,0 +1,23 @@
+{
+  "name": "@cozy-island/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "tsx --test src/rules.test.ts src/orders.test.ts src/queue.test.ts src/live-queue.test.ts src/schedule.test.ts src/persistence.test.ts src/progression.test.ts"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "tiktok-live-connector": "^2.5.0",
+    "ws": "^8.18.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/ws": "^8.5.14",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "intervalRangeSec": { "min": 60, "max": 120 },
+  "events": [
+    { "id": "heavier-rain", "name": "The rain gets heavier", "durationSec": 30, "weight": 4 },
+    { "id": "ingredient-shortage", "name": "The kitchen runs low on ingredients", "durationSec": 25, "weight": 2 },
+    { "id": "roti-argument", "name": "A debate over the last roti", "durationSec": 18, "weight": 1 },
+    { "id": "cat-steals-fish", "name": "The cat makes off with a fish", "durationSec": 18, "weight": 1 },
+    { "id": "power-flicker", "name": "The lights flicker", "durationSec": 12, "weight": 2 },
+    { "id": "birthday-customer", "name": "A regular has a birthday", "durationSec": 24, "weight": 1 }
+  ],
+  "vote": {
+    "intervalSec": 900,
+    "durationSec": 60,
+    "question": "What should the island build next? Chat !vote A or !vote B",
+    "options": [
+      { "id": "A", "label": "A flower garden", "kind": "flower" },
+      { "id": "B", "label": "A cozy cottage", "kind": "house" }
+    ]
+  }
+}

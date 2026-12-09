@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07131c" />
+    <meta name="description" content="Midnight Hawker — a rain-soaked Malaysian mamak stall, open late." />
+    <title>TEMPAT MAKAN</title>
+  </head>
+  <body>
+    <main id="scene" aria-label="Midnight Hawker late-night mamak scene"></main>
+    <div id="connection-status" class="connection-status" aria-label="Connecting to the event server" title="Connecting to the event server">
+      <span class="status-dot"></span>
+    </div>
+    <aside id="debug-panel" class="debug-panel" aria-label="Streamer simulator" hidden>
+      <div class="debug-header">
+        <div><p class="debug-kicker">TEMPAT MAKAN / LIVE SIMULATOR</p><h1>Kitchen console</h1></div>
+        <button id="debug-close" class="icon-button" aria-label="Close simulator">×</button>
+      </div>
+      <label class="debug-input">Viewer name<input id="viewer-name" value="Mira" /></label>
+      <label class="debug-input">Comment<input id="chat-command" value="roti canai please" /></label>
+      <div id="debug-events" class="debug-events"></div>
+      <div class="debug-tools">
+        <button id="rain-toggle" class="debug-event-button">Toggle rain [R]</button>
+        <button id="camera-toggle" class="debug-event-button">Camera drift [C]</button>
+      </div>
+      <section class="lighting-controls" aria-label="Lighting controls">
+        <h2>Lighting</h2>
+        <label>Sun intensity <input id="sun-intensity" type="range" min="0" max="4" step="0.1" value="1.2" /><output></output></label>
+        <label>Ambient intensity <input id="ambient-intensity" type="range" min="0" max="2" step="0.05" value="1.4" /><output></output></label>
+        <label>Exposure <input id="exposure" type="range" min="0.5" max="1.4" step="0.02" value="0.8" /><output></output></label>
+        <label>Bloom <input id="bloom" type="range" min="0" max="0.2" step="0.005" value="0.08" /><output></output></label>
+      </section>
+      <p class="debug-footnote"><kbd>~</kbd> console · <kbd>1</kbd> customer · <kbd>2</kbd>/<kbd>3</kbd> gifts · <kbd>R</kbd> rain · <kbd>C</kbd> camera · <kbd>P</kbd> pause</p>
+    </aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

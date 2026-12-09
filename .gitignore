@@ -1,0 +1,9 @@
+node_modules/
+client/dist/
+server/dist/
+client/tsconfig.tsbuildinfo
+.env
+.env.*
+!.env.example
+data/world.json
+server/data/world.json
