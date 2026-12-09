@@ -153,6 +153,8 @@ type CustomerActor = {
   targetYaw: number;
   order: DishId;
   seated: boolean;
+  isWandering: boolean;
+  nextWanderAt: number;
 };
 type TicketRecord = { id: string; sprite: THREE.Sprite };
 
@@ -1782,7 +1784,7 @@ export function createIsland(container: HTMLElement, transparentBackground: bool
     if (actor.chatBubble) disposeTicket(actor.chatBubble);
   }
 
-  function findWalkPath(start: THREE.Vector3, seatIndex: number): THREE.Vector3[] {
+  function findWalkPath(start: THREE.Vector3, seatIndex: number, ignoreSeatIndex = -1): THREE.Vector3[] {
     const targetSeat = customerSeats[seatIndex];
     const target = new THREE.Vector3(targetSeat.x, 0, targetSeat.z);
     const step = 0.5;
@@ -1804,7 +1806,7 @@ export function createIsland(container: HTMLElement, transparentBackground: bool
       if (diningTables.some((table) => Math.hypot(x - table.x, z - table.z) < 1.38)) return true;
       if (dynamicObstacles.some((obstacle) => Math.hypot(x - obstacle.x, z - obstacle.z) < obstacle.radius)) return true;
       return customerSeats.some((seat, index) =>
-        index !== seatIndex && Math.hypot(x - seat.x, z - seat.z) < 0.72,
+        index !== seatIndex && index !== ignoreSeatIndex && Math.hypot(x - seat.x, z - seat.z) < 0.72,
       );
     };
 
@@ -1942,6 +1944,40 @@ export function createIsland(container: HTMLElement, transparentBackground: bool
     return freeSeats[Math.floor(Math.random() * freeSeats.length)].index;
   }
 
+  function startRandomWander(actor: CustomerActor, now: number): boolean {
+    const available = customerSeats
+      .map((seat, index) => ({ seat, index }))
+      .filter(({ index }) => index !== actor.seat && !occupiedSeats.has(index));
+    if (available.length === 0) return false;
+    const destination = available[Math.floor(Math.random() * available.length)];
+    if (!destination) return false;
+
+    const start = actor.group.position.clone();
+    start.y = 0;
+    let path: THREE.Vector3[];
+    try {
+      path = findWalkPath(start, destination.index, actor.seat);
+    } catch {
+      return false;
+    }
+    if (path[0]?.distanceTo(start) > 0.25) return false;
+    const pathLength = path.slice(1).reduce(
+      (length, point, index) => length + path[index].distanceTo(point),
+      0,
+    );
+    if (occupiedSeats.get(actor.seat) === actor.id) occupiedSeats.delete(actor.seat);
+    occupiedSeats.set(destination.index, actor.id);
+    actor.seat = destination.index;
+    actor.targetYaw = destination.seat.yaw;
+    actor.path = path;
+    actor.pathLength = pathLength;
+    actor.startedAt = now;
+    actor.seated = false;
+    actor.isWandering = true;
+    actor.nextWanderAt = Number.POSITIVE_INFINITY;
+    return true;
+  }
+
   function welcomeCustomer(event: NormalizedEvent, forcedSeat?: number, announce = true, transient = false): void {
     if (event.type !== "chat" && event.type !== "join") return;
     const isChat = event.type === "chat";
@@ -2013,6 +2049,8 @@ export function createIsland(container: HTMLElement, transparentBackground: bool
         targetYaw: seat.yaw,
         order: dish,
         seated: false,
+        isWandering: false,
+        nextWanderAt: 0,
       };
       actor.group.position.copy(path[0]);
       actor.group.rotation.y = Math.PI;
@@ -2399,19 +2437,28 @@ export function createIsland(container: HTMLElement, transparentBackground: bool
         }
       }
       if (customer.seated) {
-        const idle = elapsed * 0.72 + customer.seat * 0.83;
-        customer.group.position.y = Math.sin(idle * 1.3) * 0.012;
-        customer.head.rotation.z = Math.sin(idle) * 0.045;
-        customer.head.rotation.x = 0.035 + Math.sin(idle * 0.8) * 0.022;
-        customer.arms[0].rotation.x = Math.sin(idle * 1.1) * 0.045;
-        customer.arms[1].rotation.x = Math.sin(idle * 1.1 + 1.2) * 0.045;
-        customer.hands[0].position.z = 0.21 + Math.sin(idle * 1.1) * 0.025;
-        customer.hands[1].position.z = 0.21 + Math.sin(idle * 1.1 + 1.2) * 0.025;
-        continue;
+        if (time < customer.nextWanderAt || !startRandomWander(customer, time)) {
+          if (time >= customer.nextWanderAt) customer.nextWanderAt = time + 4 + Math.random() * 6;
+          const idle = elapsed * 0.72 + customer.seat * 0.83;
+          customer.group.position.y = Math.sin(idle * 1.3) * 0.012;
+          customer.head.rotation.z = Math.sin(idle) * 0.045;
+          customer.head.rotation.x = 0.035 + Math.sin(idle * 0.8) * 0.022;
+          customer.arms[0].rotation.x = Math.sin(idle * 1.1) * 0.045;
+          customer.arms[1].rotation.x = Math.sin(idle * 1.1 + 1.2) * 0.045;
+          customer.hands[0].position.z = 0.21 + Math.sin(idle * 1.1) * 0.025;
+          customer.hands[1].position.z = 0.21 + Math.sin(idle * 1.1 + 1.2) * 0.025;
+          continue;
+        }
       }
       const speed = 1.75;
       const elapsedWalk = Math.max(0, time - customer.startedAt);
-      const distance = Math.min(customer.pathLength, elapsedWalk * speed);
+      const standDuration = customer.isWandering ? 0.38 : 0;
+      const standProgressRaw = customer.isWandering
+        ? THREE.MathUtils.clamp(elapsedWalk / standDuration, 0, 1)
+        : 1;
+      const standProgress = standProgressRaw * standProgressRaw * (3 - 2 * standProgressRaw);
+      const travelElapsed = Math.max(0, elapsedWalk - standDuration);
+      const distance = Math.min(customer.pathLength, travelElapsed * speed);
       let remaining = distance;
       let position = customer.path[0].clone();
       let heading = customer.targetYaw;
@@ -2429,7 +2476,7 @@ export function createIsland(container: HTMLElement, transparentBackground: bool
         position = to.clone();
         heading = Math.atan2(to.x - from.x, to.z - from.z);
       }
-      const sitProgress = Math.min(1, Math.max(0, (elapsedWalk - customer.pathLength / speed) / 0.65));
+      const sitProgress = Math.min(1, Math.max(0, (travelElapsed - customer.pathLength / speed) / 0.65));
       const seated = sitProgress * sitProgress * (3 - 2 * sitProgress);
       const stride = distance * 4.8;
       customer.group.position.set(
@@ -2447,13 +2494,19 @@ export function createIsland(container: HTMLElement, transparentBackground: bool
       customer.group.rotation.y += turn * 0.16;
       for (const [index, leg] of customer.legPivots.entries()) {
         const swing = Math.sin(stride + index * Math.PI);
-        leg.rotation.x = swing * 0.52 * (1 - seated) - seated * Math.PI / 2;
+        const seatedLeg = -Math.PI / 2;
+        const movingLeg = swing * 0.52;
+        leg.rotation.x = THREE.MathUtils.lerp(seatedLeg, movingLeg, standProgress) * (1 - seated) + seatedLeg * seated;
         const armSwing = Math.sin(stride + (1 - index) * Math.PI);
-        customer.arms[index].rotation.x = armSwing * 0.4 * (1 - seated);
+        customer.arms[index].rotation.x = THREE.MathUtils.lerp(0, armSwing * 0.4, standProgress) * (1 - seated);
         customer.arms[index].rotation.z = rushActive ? (index === 0 ? 0.45 : -0.45) : (index === 0 ? 0.12 : -0.12);
         customer.hands[index].position.z = 0.21 - armSwing * 0.07 * (1 - seated);
       }
-      if (seated >= 0.999) customer.seated = true;
+      if (seated >= 0.999) {
+        customer.seated = true;
+        customer.isWandering = false;
+        customer.nextWanderAt = time + 8 + Math.random() * 18;
+      }
     }
     for (const [index, dish] of nasiDishGroups.entries()) {
       const active = rushActive || time < stationActivityUntil[0];

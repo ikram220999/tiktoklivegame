@@ -1,8 +1,8 @@
 {
   "version": 1,
   "streamNumber": 9,
-  "hearts": 15763,
-  "likes": 7121,
+  "hearts": 15788,
+  "likes": 7245,
   "structures": [],
   "unlockedDistrictIds": [
     "camp-beach",
@@ -16,9 +16,9 @@
   ],
   "currentDistrictId": "sky-isle",
   "hawker": {
-    "xp": 15763,
+    "xp": 15788,
     "level": 6,
-    "rushMeter": 121,
+    "rushMeter": 245,
     "unlockedStalls": [
       "nasiLemak",
       "rotiCanai",
@@ -23566,7 +23566,7 @@
     {
       "id": "6945057016444896258",
       "name": "Nasi Arab",
-      "lifetimeHearts": 50,
+      "lifetimeHearts": 55,
       "rank": "Seedling",
       "streak": 1,
       "lastSeenStream": 9,
@@ -25285,6 +25285,96 @@
     {
       "id": "6921734027355751426",
       "name": "👾",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7698947237637145621",
+      "name": "𝓶𝓮𝔂𝔂 👁️👅",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7701537416994276353",
+      "name": "sek hebat",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "6603784579323576322",
+      "name": "rushdee88",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7518625023164466193",
+      "name": "user5029679245816",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7570582085426283537",
+      "name": "Alex Samudra",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7014723916075090946",
+      "name": "nmh1975",
+      "lifetimeHearts": 20,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7417812295525516304",
+      "name": "Abe Mat",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7606708457073329169",
+      "name": "sue",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7279250849418527749",
+      "name": "Samad Osman",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7406188661487928325",
+      "name": "Pro Mateen",
       "lifetimeHearts": 0,
       "rank": "Seedling",
       "streak": 1,
