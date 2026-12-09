@@ -1,8 +1,8 @@
 {
   "version": 1,
   "streamNumber": 9,
-  "hearts": 15756,
-  "likes": 7092,
+  "hearts": 15763,
+  "likes": 7121,
   "structures": [],
   "unlockedDistrictIds": [
     "camp-beach",
@@ -16,9 +16,9 @@
   ],
   "currentDistrictId": "sky-isle",
   "hawker": {
-    "xp": 15756,
+    "xp": 15763,
     "level": 6,
-    "rushMeter": 92,
+    "rushMeter": 121,
     "unlockedStalls": [
       "nasiLemak",
       "rotiCanai",
@@ -23566,7 +23566,7 @@
     {
       "id": "6945057016444896258",
       "name": "Nasi Arab",
-      "lifetimeHearts": 43,
+      "lifetimeHearts": 50,
       "rank": "Seedling",
       "streak": 1,
       "lastSeenStream": 9,
@@ -25213,6 +25213,78 @@
     {
       "id": "6576421427195969537",
       "name": "Jul kalasahan🤗",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7382878443039851540",
+      "name": "𝓐",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7344708512620069890",
+      "name": "anep",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "6730131341205537793",
+      "name": "Bartolomeo",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "6865621306835174402",
+      "name": "iswow official",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7483287691095114769",
+      "name": "Mohammad Jamaluddin",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "6915440513504740353",
+      "name": "dnup",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "7544410541198214151",
+      "name": "Amirul",
+      "lifetimeHearts": 0,
+      "rank": "Seedling",
+      "streak": 1,
+      "lastSeenStream": 9,
+      "followed": false
+    },
+    {
+      "id": "6921734027355751426",
+      "name": "👾",
       "lifetimeHearts": 0,
       "rank": "Seedling",
       "streak": 1,

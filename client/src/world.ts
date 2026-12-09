@@ -138,6 +138,7 @@ type CustomerActor = {
   name: string;
   seat: number;
   group: THREE.Group;
+  head: THREE.Group;
   legPivots: THREE.Group[];
   arms: THREE.Mesh[];
   hands: THREE.Mesh[];
@@ -1743,7 +1744,7 @@ export function createIsland(container: HTMLElement, transparentBackground: bool
     head.position.set(0, 2.2, 0.02);
     group.add(head);
     sphere(head, 0.41, [0, 0, 0], skin, [1, 1.04, 0.95]);
-    sphere(head, 0.4, [0, 0.22, -0.09], hair, [1.03, 0.52, 1]);
+    sphere(head, 0.4, [0, 0.22, -0.06], hair, [1.1, 0.72, 1]);
     for (const eyeX of [-0.13, 0.13]) sphere(head, 0.033, [eyeX, 0, 0.358], customerEyes);
     box(head, [0.11, 0.025, 0.018], [0, -0.14, 0.381], hair, 0.006);
     const arms: THREE.Mesh[] = [];
@@ -1997,6 +1998,7 @@ export function createIsland(container: HTMLElement, transparentBackground: bool
         name,
         seat: seatIndex,
         group: figure.group,
+        head: figure.head,
         legPivots: figure.legPivots,
         arms: figure.arms,
         hands: figure.hands,
@@ -2396,7 +2398,17 @@ export function createIsland(container: HTMLElement, transparentBackground: bool
           customer.chatBubble.position.y = 3.82 + Math.sin(elapsed * 2 + customer.seat) * 0.035;
         }
       }
-      if (customer.seated) continue;
+      if (customer.seated) {
+        const idle = elapsed * 0.72 + customer.seat * 0.83;
+        customer.group.position.y = Math.sin(idle * 1.3) * 0.012;
+        customer.head.rotation.z = Math.sin(idle) * 0.045;
+        customer.head.rotation.x = 0.035 + Math.sin(idle * 0.8) * 0.022;
+        customer.arms[0].rotation.x = Math.sin(idle * 1.1) * 0.045;
+        customer.arms[1].rotation.x = Math.sin(idle * 1.1 + 1.2) * 0.045;
+        customer.hands[0].position.z = 0.21 + Math.sin(idle * 1.1) * 0.025;
+        customer.hands[1].position.z = 0.21 + Math.sin(idle * 1.1 + 1.2) * 0.025;
+        continue;
+      }
       const speed = 1.75;
       const elapsedWalk = Math.max(0, time - customer.startedAt);
       const distance = Math.min(customer.pathLength, elapsedWalk * speed);
